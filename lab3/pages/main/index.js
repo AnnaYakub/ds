@@ -1,28 +1,31 @@
-/// lab3/pages/main/index.js
 import { StockFormPage } from "../stock-form/index.js";
 import { ProductCardComponent } from "../../components/product-card/index.js";
 import { ProductPage } from "../product/index.js";
 import { ajax } from "../../modules/ajax.js";
 import { stockUrls } from "../../modules/stockUrls.js";
 
-
-
 export class MainPage {
     constructor(parent) {
         this.parent = parent;
-        this.books = [];        // теперь пусто, данные придут из API
+        this.books = [];
         this.filterText = "";
     }
 
-    getData() {
+    async getData() {
         const url = this.filterText
             ? `${stockUrls.getStocks()}?title=${encodeURIComponent(this.filterText)}`
             : stockUrls.getStocks();
 
-        ajax.get(url, (data) => {
-            this.books = data || [];
+        try {
+            this.books = await ajax.get(url) || [];
             this.renderCards();
-        });
+        } catch (error) {
+            console.error("Не удалось загрузить каталог:", error);
+            const container = this.pageRoot;
+            if (container) {
+                container.innerHTML = `<div class="catalog-empty">Не удалось загрузить книги: ${error.message}</div>`;
+            }
+        }
     }
 
     get pageRoot() {
@@ -53,10 +56,14 @@ export class MainPage {
         `;
     }
 
-    deleteCard(id) {
-        ajax.delete(stockUrls.removeStockById(id), () => {
-            this.getData(); // перезапрашиваем список
-        });
+    async deleteCard(id) {
+        try {
+            await ajax.delete(stockUrls.removeStockById(id));
+            await this.getData();
+        } catch (error) {
+            console.error("Не удалось удалить книгу:", error);
+            alert(error.message);
+        }
     }
 
     openProduct(id) {
@@ -67,22 +74,23 @@ export class MainPage {
     bindSearch() {
         const input = document.getElementById("catalog-search");
         if (!input) return;
-        input.addEventListener("input", (e) => {
-            this.filterText = e.target.value;
-            this.getData(); // фильтрация через query-параметр
+        input.addEventListener("input", (event) => {
+            this.filterText = event.target.value;
+            this.getData();
         });
     }
 
     bindAddButton() {
-        const btn = document.getElementById("catalog-add");
-        if (!btn) return;
-        btn.addEventListener("click", () => this.openForm());
+        const button = document.getElementById("catalog-add");
+        if (!button) return;
+        button.addEventListener("click", () => this.openForm());
     }
 
     openForm() {
-    const formPage = new StockFormPage(this.parent); // без id = режим создания
-    formPage.render();
-}
+        const formPage = new StockFormPage(this.parent);
+        formPage.render();
+    }
+
     renderCards() {
         const container = this.pageRoot;
         if (!container) return;
@@ -113,11 +121,9 @@ export class MainPage {
 
     render() {
         this.parent.innerHTML = "";
-        const html = this.getHTML();
-        this.parent.insertAdjacentHTML("beforeend", html);
-
+        this.parent.insertAdjacentHTML("beforeend", this.getHTML());
         this.bindSearch();
         this.bindAddButton();
-        this.getData(); // загрузка с сервера
+        this.getData();
     }
 }
