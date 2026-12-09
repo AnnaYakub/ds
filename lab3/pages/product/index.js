@@ -1,4 +1,3 @@
-// lab3/pages/product/index.js
 import { ProductComponent } from "../../components/product/index.js";
 import { BackButtonComponent } from "../../components/back-button/index.js";
 import { MainPage } from "../main/index.js";
@@ -22,36 +21,41 @@ export class ProductPage {
     }
 
     clickBack() {
-        const mainPage = new MainPage(this.parent);
-        mainPage.render();
+        new MainPage(this.parent).render();
     }
 
     clickEdit() {
-        const formPage = new StockFormPage(this.parent, this.id);
-        formPage.render();
+        new StockFormPage(this.parent, this.id).render();
     }
 
-    getData() {
-        ajax.get(stockUrls.getStockById(this.id), (data) => {
-            this.data = data;
+    async getData() {
+        try {
+            this.data = await ajax.get(stockUrls.getStockById(this.id));
             this.renderData();
-        });
+        } catch (error) {
+            console.error("Не удалось получить книгу:", error);
+            if (this.pageRoot) {
+                this.pageRoot.innerHTML = `<div class="catalog-empty">${error.message}</div>`;
+            }
+        }
     }
 
     renderData() {
+        const container = this.pageRoot;
+        if (!container) return;
+
         if (!this.data) {
-            this.pageRoot.insertAdjacentHTML(
+            container.insertAdjacentHTML(
                 "beforeend",
                 `<div class="catalog-empty">Книга не найдена</div>`
             );
             return;
         }
 
-        const product = new ProductComponent(this.pageRoot);
+        const product = new ProductComponent(container);
         product.render(this.data);
 
-        // Кнопка редактирования
-        this.pageRoot.insertAdjacentHTML(
+        container.insertAdjacentHTML(
             "beforeend",
             `<button id="edit-button" class="btn btn-ast mt-3" type="button">✏️ Редактировать</button>`
         );
@@ -62,8 +66,7 @@ export class ProductPage {
 
     render() {
         this.parent.innerHTML = "";
-        const html = this.getHTML();
-        this.parent.insertAdjacentHTML("beforeend", html);
+        this.parent.insertAdjacentHTML("beforeend", this.getHTML());
 
         const backButton = new BackButtonComponent(this.pageRoot);
         backButton.render(this.clickBack.bind(this));
