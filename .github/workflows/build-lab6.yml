@@ -1,0 +1,69 @@
+name: Build Lab 6 client into Lab 4 branch
+
+on:
+  push:
+    branches:
+      - lab6
+    paths:
+      - "lab3/**"
+      - "lab4-server/src/**"
+      - ".github/workflows/build-lab6.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Lab 6 sources
+        uses: actions/checkout@v4
+        with:
+          ref: lab6
+          path: sources
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            sources/package-lock.json
+            sources/lab3/package.json
+
+      - name: Install root dependencies
+        working-directory: sources
+        run: npm ci
+
+      - name: Install Vite
+        working-directory: sources
+        run: npm install --prefix lab3
+
+      - name: Build frontend with Vite
+        working-directory: sources
+        run: npm run build --prefix lab3
+
+      - name: Checkout Lab 4 branch
+        uses: actions/checkout@v4
+        with:
+          ref: lab4
+          path: lab4
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish bundle and static server
+        run: |
+          mkdir -p lab4/lab4-server/public
+          rm -rf lab4/lab4-server/public/*
+          cp -R sources/lab4-server/public/. lab4/lab4-server/public/
+          cp sources/lab4-server/src/index.js lab4/lab4-server/src/index.js
+          cp sources/lab4-server/src/controllers/booksController.js lab4/lab4-server/src/controllers/booksController.js
+          cd lab4
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lab4-server/public lab4-server/src/index.js lab4-server/src/controllers/booksController.js
+          if git diff --cached --quiet; then
+            echo "No bundle changes to publish."
+          else
+            git commit -m "ЛР6: добавить Vite bundle в ЛР4"
+            git push origin lab4
+          fi
