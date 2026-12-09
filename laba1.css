@@ -1,0 +1,323 @@
+/* ============================================================
+   ОБЩИЕ СТИЛИ
+   ============================================================ */
+
+.my-btn {
+    margin-right: 5px;
+    margin-top: 5px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: #515151;
+    color: white;
+    font-size: 1.5rem;
+    font-family: Arial, Helvetica, sans-serif;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.my-btn:hover { background: darkgray; }
+.my-btn:active { filter: brightness(130%); transform: scale(0.96); }
+
+.my-btn.primary { background: #27ae60; }
+.my-btn.primary:hover { background: #2ecc71; }
+
+.my-btn.secondary { background: #a6a6a6; }
+.my-btn.secondary:hover { background: #bdbdbd; }
+
+.my-btn.square { background: #1e8449; color: #ffffff; }
+.my-btn.square:hover { background: #27ae60; }
+
+.my-btn.execute { width: 50px; border-radius: 0; }
+
+/* ---------- Калькулятор ---------- */
+
+.result {
+    width: 220px;
+    height: 50px;
+    margin-bottom: 15px;
+    padding-right: 10px;
+    background: rgb(73, 73, 73);
+    text-align: right;
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-family: Arial, Helvetica, sans-serif;
+    border-radius: 8px;
+    line-height: 50px;
+    overflow: hidden;
+}
+
+.calculator {
+    width: 300px;
+    padding-top: 120px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ---------- Блок «О нас» ---------- */
+
+.text {
+    width: 1200px;
+    margin-left: 100px;
+    padding-top: 140px;
+}
+
+.text_about {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 100px;
+    position: relative;
+}
+
+.text_about img {
+    width: 1000px;
+    max-width: 100%;
+}
+
+.text h1 {
+    margin-left: 20px;
+    color: #1e8449;
+}
+
+.text::before {
+    margin-top: 124px;
+    background-color: #27ae60;
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 16px;
+    max-height: 80px;
+    left: 100px;
+}
+
+/* ---------- Хедер и меню ---------- */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #27ae60;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 15px 0;
+    z-index: 1000;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.menu ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.menu li {
+    font-size: 18px;
+    margin-left: 20px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #ffffff;
+    transition: color 0.3s;
+}
+
+.menu a:hover { color: #e3f7da; }
+.menu a:active { display: inline-block; transform: scale(0.95); }
+
+.header__logo {
+    width: 80px;
+    height: auto;
+}
+
+/* ---------- Главная страница ---------- */
+
+.home {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 140px 20px 60px;
+}
+
+.home__hero {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #e3f7da, #ffffff);
+    border-radius: 24px;
+    margin-bottom: 40px;
+}
+
+.home__hero h1 {
+    font-size: 42px;
+    color: #1e8449;
+    margin: 0 0 16px;
+}
+
+.home__subtitle {
+    font-size: 18px;
+    color: #556b5a;
+    max-width: 720px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+}
+
+.home__actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.home__btn {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 12px 28px;
+    border-radius: 10px;
+    transition: background-color 0.2s, transform 0.1s, color 0.2s;
+    font-size: 16px;
+}
+
+.home__btn--primary {
+    background: #27ae60;
+    color: #fff;
+    border: 2px solid #1e8449;
+}
+
+.home__btn--primary:hover {
+    background: #2ecc71;
+    color: #fff;
+}
+
+.home__btn--outline {
+    background: transparent;
+    color: #1e8449;
+    border: 2px solid #27ae60;
+}
+
+.home__btn--outline:hover {
+    background: #27ae60;
+    color: #fff;
+}
+
+.home__btn:active { transform: scale(0.97); }
+
+.home__cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.home__card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: #ffffff;
+    border: 1px solid #e3e3e3;
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+
+.home__card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(39, 174, 96, 0.2);
+    border-color: #27ae60;
+    color: inherit;
+}
+
+.home__card h3 {
+    color: #1e8449;
+    margin: 0 0 10px;
+    font-size: 20px;
+}
+
+.home__card p {
+    color: #7f8c8d;
+    margin: 0;
+    line-height: 1.5;
+    font-size: 15px;
+}
+
+/* ---------- Футер ---------- */
+
+.final {
+    text-align: center;
+    padding: 20px;
+    color: #7f8c8d;
+    font-size: 14px;
+}
+
+/* ---------- Адаптив ---------- */
+
+@media (max-width: 1200px) {
+    .text {
+        width: auto;
+        margin-left: 20px;
+        margin-right: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .text_about {
+        flex-direction: column;
+        gap: 24px;
+    }
+    .text::before { left: 20px; }
+    .text h1 { margin-left: 0; }
+    .home__hero h1 { font-size: 30px; }
+    .menu li { font-size: 15px; margin-left: 12px; }
+}
+/* Базовые стили для хедера (чтобы не было списка с точками) */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: #27ae60;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    padding: 15px 0;
+    z-index: 1000;
+}
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.header__logo {
+    width: 80px; /* Уменьшает огромный логотип */
+    height: auto;
+}
+
+.menu ul {
+    display: flex; /* Выстраивает ссылки в строку */
+    list-style: none; /* Убирает точки */
+    margin: 0;
+    padding: 0;
+}
+
+.menu li {
+    font-size: 18px;
+    margin-left: 20px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #ffffff; /* Белые буквы на зеленом фоне */
+}

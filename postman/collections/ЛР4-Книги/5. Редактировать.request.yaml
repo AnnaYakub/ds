@@ -1,0 +1,7 @@
+$kind: http-request
+url: http://localhost:3000/books/1
+method: PATCH
+body:
+  type: json
+  content: "{\r\n  \"price\": 999\r\n}"
+order: 5000

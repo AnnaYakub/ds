@@ -1,0 +1,6 @@
+$kind: http-request
+url: http://localhost:3000/books?title=Дюна
+method: GET
+queryParams:
+  title: Дюна
+order: 2000

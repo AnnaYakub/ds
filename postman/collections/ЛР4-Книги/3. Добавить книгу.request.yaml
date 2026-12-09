@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost:3000/books
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \  \"title\": \"Новая книга\",\r
+
+    \  \"text\": \"Описание новой книги\",\r
+
+    \  \"genre\": \"Фантастика\",\r
+
+    \  \"age\": \"12+\",\r
+
+    \  \"price\": 500\r
+
+    }"
+order: 3000

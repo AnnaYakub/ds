@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог книг — Издательство АСТ</title>
+    
+    <!-- Добавляем /lab3/ в начало -->
+    <link rel="stylesheet" href="/lab3/style.css">
+    <!-- Bootstrap лежит в корне в node_modules -->
+    <link rel="stylesheet" href="/node_modules/bootstrap/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <img src="logo.jpg" alt="Логотип АСТ" class="header__logo">
+            <nav class="menu">
+                <ul>
+                    <li><a href="index.html">Домой</a></li>
+                    <li><a href="opening.html">О нас</a></li>
+                    <li><a href="lab3/index.html">Каталог книг</a></li>
+                    <li><a href="laba1.html">Калькулятор</a></li>
+                    <li><a href="https://github.com/AnnaYakub/web-design-iu5">Репозиторий</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="home">
+        <div class="home__hero">
+            <h1>Издательская группа «АСТ»</h1>
+            <p class="home__subtitle">
+                Одно из крупнейших издательств России. Книги всех жанров для широкой аудитории.
+            </p>
+            <div class="home__actions">
+                <a href="lab3/index.html" class="home__btn home__btn--primary">
+                    Перейти в каталог книг
+                </a>
+                <a href="opening.html" class="home__btn home__btn--outline">
+                    О нас
+                </a>
+            </div>
+        </div>
+
+        <div class="home__cards">
+            <a href="lab3/index.html" class="home__card">
+                <h3>Каталог книг</h3>
+                <p>Лабораторная работа №3. Список карточек с фильтрацией, добавлением и удалением.</p>
+            </a>
+            <a href="opening.html" class="home__card">
+                <h3>О нас</h3>
+                <p>Информация об издательстве «АСТ» и наших книгах.</p>
+            </a>
+            <a href="laba1.html" class="home__card">
+                <h3>Калькулятор</h3>
+                <p>Лабораторная работа №1. Простой калькулятор на JavaScript.</p>
+            </a>
+        </div>
+    </main>
+
+    <footer class="final">
+        <p>@Лабораторные работы "Издательство АСТ" — Якубович Анна Ильинична ИБМ3-54Б</p>
+    </footer>
+
+    <script type="module" src="/lab3/main.js"></script>
+    <script src="/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</body>
+</html>
