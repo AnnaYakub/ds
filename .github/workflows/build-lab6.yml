@@ -55,6 +55,7 @@ jobs:
           mkdir -p lab4/lab4-server/public
           rm -rf lab4/lab4-server/public/*
           cp -R sources/lab4-server/public/. lab4/lab4-server/public/
+          cp sources/logo.jpg lab4/lab4-server/public/logo.jpg
           cp sources/lab4-server/src/index.js lab4/lab4-server/src/index.js
           cp sources/lab4-server/src/controllers/booksController.js lab4/lab4-server/src/controllers/booksController.js
           cd lab4
