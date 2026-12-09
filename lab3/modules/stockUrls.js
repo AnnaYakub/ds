@@ -1,15 +1,16 @@
-// lab3/modules/stockUrls.js
+// Все запросы выполняются относительно текущего домена.
+// В production фронтенд и API раздаются одним сервером, поэтому CORS не требуется.
 class StockUrls {
     constructor() {
-        this.baseUrl = 'http://localhost:3000';
+        this.baseUrl = "";
     }
 
     getStocks() {
-        return `${this.baseUrl}/books`; // было /stocks
+        return `${this.baseUrl}/books`;
     }
 
     getStockById(id) {
-        return `${this.baseUrl}/books/${id}`; // было /stocks/${id}
+        return `${this.baseUrl}/books/${id}`;
     }
 
     createStock() {
