@@ -24,6 +24,7 @@
         <p class="small text-muted mt-3">Если файл GLB ещё не загружен, отображается демонстрационная модель книги.</p>
         <a class="btn btn-ast-outline mt-2" href="index.html">Вернуться в каталог</a>
     </main>
+    <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
     <script type="module">
         import { renderBook3D } from "./modules/book3d.js";
         const bookId = new URLSearchParams(location.search).get("bookId") || "demo";
