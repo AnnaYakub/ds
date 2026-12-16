@@ -8,27 +8,11 @@ import { stockUrls } from "../../modules/stockUrls.js";
 import { renderBook3D, saveBookModel } from "../../modules/book3d.js";
 
 export class ProductPage {
-    constructor(parent, id) {
-        this.parent = parent;
-        this.id = id;
-        this.data = null;
-    }
-
-    get pageRoot() {
-        return document.getElementById("product-page");
-    }
-
-    getHTML() {
-        return `<div id="product-page"></div>`;
-    }
-
-    clickBack() {
-        new MainPage(this.parent).render();
-    }
-
-    clickEdit() {
-        new StockFormPage(this.parent, this.id).render();
-    }
+    constructor(parent, id) { this.parent = parent; this.id = id; this.data = null; }
+    get pageRoot() { return document.getElementById("product-page"); }
+    getHTML() { return `<div id="product-page"></div>`; }
+    clickBack() { new MainPage(this.parent).render(); }
+    clickEdit() { new StockFormPage(this.parent, this.id).render(); }
 
     getData() {
         ajax.get(stockUrls.getStockById(this.id), (data) => {
@@ -39,14 +23,10 @@ export class ProductPage {
 
     async renderData() {
         if (!this.data) {
-            this.pageRoot.insertAdjacentHTML("beforeend",
-                `<div class="catalog-empty">Книга не найдена</div>`);
+            this.pageRoot.insertAdjacentHTML("beforeend", `<div class="catalog-empty">Книга не найдена</div>`);
             return;
         }
-
         new ProductComponent(this.pageRoot).render(this.data);
-
-        // Three.js: модель отображается рядом с обложкой книги.
         this.pageRoot.insertAdjacentHTML("beforeend", `
             <section class="book-3d-section">
                 <div class="book-3d-heading">
@@ -63,12 +43,9 @@ export class ProductPage {
                 </div>
             </section>
         `);
-
         const viewer = document.getElementById("book-3d-viewer");
-        renderBook3D(viewer, this.id);
-
-        const upload = document.getElementById("book-glb-upload");
-        upload.addEventListener("change", async (event) => {
+        await renderBook3D(viewer, this.id);
+        document.getElementById("book-glb-upload").addEventListener("change", async (event) => {
             const file = event.target.files[0];
             const status = document.getElementById("book-glb-status");
             if (!file) return;
@@ -81,15 +58,11 @@ export class ProductPage {
                 status.textContent = "Модель сохранена. Обновляем 3D-просмотр…";
                 await renderBook3D(viewer, this.id);
                 status.textContent = "Модель сохранена в IndexedDB для этой книги.";
-            } catch (error) {
-                status.textContent = "Не удалось сохранить модель: " + error.message;
-            }
+            } catch (error) { status.textContent = "Не удалось сохранить модель: " + error.message; }
         });
-
         this.pageRoot.insertAdjacentHTML("beforeend",
             `<button id="edit-button" class="btn btn-ast mt-3" type="button">✏️ Редактировать</button>`);
-        document.getElementById("edit-button")
-            .addEventListener("click", this.clickEdit.bind(this));
+        document.getElementById("edit-button").addEventListener("click", this.clickEdit.bind(this));
     }
 
     render() {
