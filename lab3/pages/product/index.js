@@ -13,36 +13,18 @@ export class ProductPage {
     getHTML() { return `<div id="product-page"></div>`; }
     clickBack() { new MainPage(this.parent).render(); }
     clickEdit() { new StockFormPage(this.parent, this.id).render(); }
-
     getData() {
         ajax.get(stockUrls.getStockById(this.id), (data) => {
             this.data = data;
             this.renderData();
         });
     }
-
     async renderData() {
         if (!this.data) {
             this.pageRoot.insertAdjacentHTML("beforeend", `<div class="catalog-empty">Книга не найдена</div>`);
             return;
         }
         new ProductComponent(this.pageRoot).render(this.data);
-        this.pageRoot.insertAdjacentHTML("beforeend", `
-            <section class="book-3d-section">
-                <div class="book-3d-heading">
-                    <h3>3D-модель книги</h3>
-                    <p>Вращайте модель мышью. Можно загрузить собственный файл формата GLB.</p>
-                </div>
-                <div id="book-3d-viewer" class="book-model-viewer"></div>
-                <div class="book-model-controls">
-                    <label class="form-label" for="book-glb-upload">Загрузить свою модель (.glb)</label>
-                    <input class="form-control" id="book-glb-upload" type="file" accept=".glb,model/gltf-binary">
-                    <small id="book-glb-status" class="text-muted">Модель хранится в браузере (IndexedDB) для этой книги.</small>
-                    <a class="btn btn-ast-outline mt-2" target="_blank" rel="noopener"
-                       href="model-view.html?bookId=${encodeURIComponent(this.id)}">Открыть отдельный 3D-просмотр</a>
-                </div>
-            </section>
-        `);
         const viewer = document.getElementById("book-3d-viewer");
         await renderBook3D(viewer, this.id);
         document.getElementById("book-glb-upload").addEventListener("change", async (event) => {
@@ -64,7 +46,6 @@ export class ProductPage {
             `<button id="edit-button" class="btn btn-ast mt-3" type="button">✏️ Редактировать</button>`);
         document.getElementById("edit-button").addEventListener("click", this.clickEdit.bind(this));
     }
-
     render() {
         this.parent.innerHTML = "";
         this.parent.insertAdjacentHTML("beforeend", this.getHTML());
