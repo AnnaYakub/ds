@@ -66,17 +66,13 @@ export async function renderBook3D(container, bookId) {
     let model = createFallbackBook();
     try {
         const file = await getBookModel(bookId);
-        const loader = new GLTFLoader();
         if (file) {
+            const loader = new GLTFLoader();
             const url = URL.createObjectURL(file);
             try {
                 const gltf = await new Promise((resolve, reject) => loader.load(url, resolve, undefined, reject));
                 model = gltf.scene;
             } finally { URL.revokeObjectURL(url); }
-        } else {
-            // Публичная модель книги; пользовательский GLB из IndexedDB имеет приоритет.
-            const gltf = await loader.loadAsync("https://vinish-models.pages.dev/books-and-scrolls/hardcover-book.glb");
-            model = gltf.scene;
         }
     } catch (error) { console.warn("Не удалось загрузить GLB, показываем встроенную модель:", error); }
     const bounds = new THREE.Box3().setFromObject(model);
